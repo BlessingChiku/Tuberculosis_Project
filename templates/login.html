@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TBInsight - Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-body">
+    <div class="login-card">
+        <h2>TBInsight Portal</h2>
+        <p style="color: #666; font-size: 0.9rem; margin-bottom: 20px;">Secure Clinical Login</p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div style="color: var(--danger); font-size: 0.8rem; margin-bottom: 10px;">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <input type="text" name="username" placeholder="Employee Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Access System</button>
+        </form>
+
+        <p style="font-size: 0.7rem; color: #999; margin-top: 25px;">
+            Authorized Medical Personnel Only.<br>© 2026 TBInsight Diagnostics.
+        </p>
+    </div>
+</body>
+</html>

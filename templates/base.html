@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TBInsight</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <h2>TBInsight</h2>
+        <ul class="nav-links">
+            {% if current_user.role == 'Admin' %}
+                <li><a href="/admin">Staff Management</a></li>
+            {% else %}
+                <li><a href="/dashboard">Diagnostic Center</a></li>
+                <li><a href="/history">Patient Records</a></li>
+            {% endif %}
+            <li><a href="/logout">Sign Out</a></li>
+        </ul>
+        <div style="margin-top: auto;">
+            <span class="badge badge-{{ 'admin' if current_user.role == 'Admin' else 'rad' }}">
+                {{ current_user.role }}: {{ current_user.username }}
+            </span>
+        </div>
+    </nav>
+    <div class="main-content">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="card" style="border-left: 5px solid var(--danger);">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
